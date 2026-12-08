@@ -4,11 +4,13 @@
   {% set name = context.name %}
   {% set description = context.description %}
   {% set link = context.link %}
+  {% set assets_path = context.assets_path %}
 {% endif -%}
 
 <div class="vf-banner-elixir vf-banner"
   data-vf-js-banner-elixir
-  data-vf-js-banner-elixir-logo="{%- if logo == "CDR" %}CDR{% endif -%}"
+  data-vf-js-banner-elixir-logo="{%- if logo and logo != "default" %}{{ logo }}{% endif -%}"
+  {% if assets_path %}data-vf-js-banner-elixir-assets-path="{{ assets_path }}"{% endif %}
   data-vf-js-banner-elixir-name="{%- if name %}{{name}}{% endif -%}"
   data-vf-js-banner-elixir-description="{%- if description %}{{description}}{% endif -%}"
   data-vf-js-banner-elixir-link="{%- if link %}{{link}}{% endif -%}"

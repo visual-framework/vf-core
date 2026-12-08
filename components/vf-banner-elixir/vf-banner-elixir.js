@@ -26,12 +26,13 @@ function vfBannerElixir(scope) {
   let name = elixirBanner[0].dataset.vfJsBannerElixirName;
   let description = elixirBanner[0].dataset.vfJsBannerElixirDescription;
   let link = elixirBanner[0].dataset.vfJsBannerElixirLink;
+  const assetsPath = (elixirBanner[0].dataset.vfJsBannerElixirAssetsPath || "https://dev.assets.emblstatic.net/vf/develop/assets/ebi-logo/assets/ELIXIR").replace(/\/+$/, "");
 
   if (!logo) {
-    logo = "https://ebi.emblstatic.net/web_guidelines/EBI-Framework/v1.2/images/logos/assorted/elixir_kitemark-60px.png";
+    logo = `${assetsPath}/elixir_kitemark-60px.png`;
   }
   if (logo == "CDR" || logo == "cdr") {
-    logo == "https://ebi.emblstatic.net/web_guidelines/EBI-Framework/v1.4/images/logos/ELIXIR/elixir-cdr.gif";
+    logo = `${assetsPath}/elixir-cdr.gif`;
   }
   if (!name) {
     name = "This service";

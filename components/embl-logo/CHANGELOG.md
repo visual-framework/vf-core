@@ -1,3 +1,7 @@
+## 1.2.1
+
+* Include the additional EMBL logo assets previously hosted in the component library.
+
 ## 1.2.0
 
 * hides the `--extreme` variant.
