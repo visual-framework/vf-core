@@ -43,6 +43,11 @@
 
   @else if $type == inline {
     padding: 0;
+  }
+
+  @content;
+
+  @if $type == inline {
     @if $classname == null {
       li {
         display: inline;
@@ -65,5 +70,11 @@
     li {
       margin-bottom: map-get($vf-spacing-map, vf-spacing--400);
     }
+  }
+}
+
+@mixin vf-list-with-content($classname, $type: null) {
+  @include list($classname, $type) {
+    @content;
   }
 }

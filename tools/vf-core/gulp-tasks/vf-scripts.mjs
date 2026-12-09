@@ -105,7 +105,15 @@ export default function(gulp, path, componentPath, componentDirectories, buildDe
 
   // JS Lint
   // For config see .eslintrc.js
-  const vfJsLintPaths = [componentPath+"/**/embl-*.js", componentPath+"/**/vf-*.js", "!assets/**/*.js",  "!"+componentPath+"/**/*.precompiled.js"];
+  const vfJsLintPaths = [
+    componentPath+"/**/embl-*.js",
+    componentPath+"/**/vf-*.js",
+    "!"+componentPath+"/**/assets/**/*.js",
+    "!"+componentPath+"/**/node_modules/**/*.js",
+    "!"+componentPath+"/**/*.precompiled.js",
+    "!"+componentPath+"/**/*.test.js",
+    "!"+componentPath+"/**/*.spec.js"
+  ];
   gulp.task("vf-lint:js-soft-fail", function() {
     return gulp.src(vfJsLintPaths)
       // a minimal rule set if .eslintrc.js is missing (avoid build break)

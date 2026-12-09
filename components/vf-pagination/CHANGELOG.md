@@ -1,3 +1,7 @@
+### 1.1.4
+
+* Changed: Deprecated variant warnings are only shown when `$vf-show-deprecation-warnings` is `true`. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
 ### 1.1.3
 
 * Changed: Pagination updated as per Intranet and LRO implementation findings [Tracking issue](https://github.com/visual-framework/vf-core/issues/1977)

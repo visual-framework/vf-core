@@ -1,3 +1,7 @@
+### 1.4.2
+
+* Changed: Deprecated variant warnings are only shown when `$vf-show-deprecation-warnings` is `true`. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
 ### 1.4.1
 
 * Updated status to live - [Tracking issue](https://github.com/visual-framework/vf-core/issues/2170).

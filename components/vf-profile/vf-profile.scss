@@ -133,7 +133,9 @@
 html:not(.vf-disable-deprecated) {
   // variants
   .vf-profile--easy {
-    @warn 'This variant has been deprecated';
+    @if global-variable-exists('vf-show-deprecation-warnings') and $vf-show-deprecation-warnings {
+      @warn 'This variant has been deprecated';
+    }
     border-bottom: 8px solid var(--vf-profile__border--color);
     padding-bottom: 8px;
   }
@@ -141,7 +143,9 @@ html:not(.vf-disable-deprecated) {
 
   // themes
   .vf-profile-theme--primary {
-    @warn 'This variant has been deprecated';
+    @if global-variable-exists('vf-show-deprecation-warnings') and $vf-show-deprecation-warnings {
+      @warn 'This variant has been deprecated';
+    }
     --vf-profile__border--color: #{color(blue)};
 
     .vf-profile__title {
@@ -150,7 +154,9 @@ html:not(.vf-disable-deprecated) {
   }
 
   .vf-profile-theme--secondary {
-    @warn 'This variant has been deprecated';
+    @if global-variable-exists('vf-show-deprecation-warnings') and $vf-show-deprecation-warnings {
+      @warn 'This variant has been deprecated';
+    }
     --vf-profile__border--color: #{color(green)};
 
     .vf-profile__title {

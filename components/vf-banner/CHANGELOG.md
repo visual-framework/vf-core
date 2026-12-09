@@ -1,3 +1,7 @@
+### 2.0.7
+
+* Changed: Deprecated variant warnings are only shown when `$vf-show-deprecation-warnings` is `true`. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
 ### 2.0.6
 
 * Changed: Removed 'Terms of use' link [Tracking issue](https://embl.atlassian.net/browse/LROP-107)

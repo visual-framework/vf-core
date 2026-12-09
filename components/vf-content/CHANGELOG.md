@@ -1,3 +1,7 @@
+### 1.6.21
+
+* Avoid list mixed-declaration warnings with an updated Sass configuration. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
 ### 1.6.20
 
 * chore : Version bump

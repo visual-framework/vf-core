@@ -1,3 +1,7 @@
+### 1.1.3
+
+* Avoid mixed-declaration warnings with an updated Sass configuration.[Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
 ### 1.1.2
 
 * Documentation: Fixed documentation [Tracking issue](https://github.com/visual-framework/vf-core/issues/2007)
