@@ -1,7 +1,7 @@
 ### 2.1.5
 
 * Added new link for 'Access and benefit sharing'. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2455)
-* Moved EBI icon fonts into the new `@visual-framework/vf-ebi-icon-fonts` component to remove the dependency on the archived EBI icon font CDN.
+* Moved EBI icon fonts into the new `@visual-framework/vf-embl-ebi-icon-fonts` component to remove the dependency on the archived EBI icon font CDN.
 * Use logo assets from the EBI and EMBL logo components on the VF development CDN instead of legacy CDN URLs.
 
 ### 2.1.4
