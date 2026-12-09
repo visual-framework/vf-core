@@ -12,10 +12,10 @@ on the archived EBI icon font CDN.
 
 ## Install
 
-This component is distributed with npm. After [installing npm](https://www.npmjs.com/get-npm), you can install the `vf-ebi-icon-fonts` with this command.
+This component is distributed with npm. After [installing npm](https://www.npmjs.com/get-npm), you can install the `vf-embl-ebi-icon-fonts` with this command.
 
 ```
-$ yarn add --dev @visual-framework/vf-ebi-icon-fonts
+$ yarn add --dev @visual-framework/vf-embl-ebi-icon-fonts
 ```
 
 Import the Sass entry point in a Visual Framework project:
@@ -26,7 +26,7 @@ Import the Sass entry point in a Visual Framework project:
 The source files included are written in [Sass](http://sass-lang.com)(`scss`). You can point your Sass `include-path` at your `node_modules` directory and import it like this.
 
 ```
-@import "@visual-framework/vf-ebi-icon-fonts/index.scss";
+@import "@visual-framework/vf-embl-ebi-icon-fonts/index.scss";
 ```
 
 Make sure you import Sass requirements along with the modules. You can use a [project boilerplate](https://stable.visual-framework.dev/building/) or the [`vf-sass-starter`](https://stable.visual-framework.dev/components/vf-sass-starter/)
