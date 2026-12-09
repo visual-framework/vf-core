@@ -1,3 +1,7 @@
+### 1.4.2
+
+* Added margin below the `vf-profile` component - [Tracking issue](https://github.com/visual-framework/vf-core/issues/2461).
+
 ### 1.4.1
 
 * Updated status to live - [Tracking issue](https://github.com/visual-framework/vf-core/issues/2170).
