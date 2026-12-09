@@ -73,6 +73,8 @@ vfMegaMenu();
 import { vfTable } from 'vf-table/vf-table';
 vfTable();
 
+import "ebi-header-footer/ebi-header-footer.js";
+
 import { initVFChatbot } from 'vf-chatbot/vf-chatbot.js';
 window.addEventListener("load", function() {
   initVFChatbot({
@@ -156,6 +158,7 @@ window.addEventListener("load", function() {
           ]
         },
         enable_session_persistence: true,
+        persistence_storage: "localStorage", // share the conversation across browser tabs
         restore_minimized_state: true // If true, restore minimized state after navigation
       });
 });
