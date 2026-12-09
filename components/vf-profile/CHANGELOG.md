@@ -1,6 +1,7 @@
 ### 1.4.2
 
 * Changed: Deprecated variant warnings are only shown when `$vf-show-deprecation-warnings` is `true`. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+* Added margin below the `vf-profile` component - [Tracking issue](https://github.com/visual-framework/vf-core/issues/2461).
 
 ### 1.4.1
 
