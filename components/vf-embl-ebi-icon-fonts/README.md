@@ -1,4 +1,4 @@
-# VF EBI icon fonts component
+# VF EMBL-EBI icon fonts component
 
 [![npm version](https://badge.fury.io/js/%40visual-framework%2Fembl-conditional-edit.svg)](https://badge.fury.io/js/%40visual-framework%2Fembl-conditional-edit)
 
