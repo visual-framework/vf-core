@@ -1,3 +1,8 @@
+### 2.2.55
+
+* Suppress selected Sass deprecation warnings.[Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+* Exclude nested dependencies, generated files and test files from component JavaScript build linting.[Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
 ### 2.2.54
 
 * Version bump

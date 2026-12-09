@@ -1,3 +1,8 @@
+### 2.7.4
+
+* Changed: Deprecated variant warnings are only shown when `$vf-show-deprecation-warnings` is `true`. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+* Fixed: Fixed lint errors [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
 ### 2.7.3
 
 * Changed: Updated code to remove Nunjucks template dependency and updated documentation for React support using JSX [Tracking issue](https://github.com/visual-framework/vf-core/issues/2400)

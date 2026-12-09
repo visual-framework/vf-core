@@ -1,5 +1,9 @@
 # Changelog
 
+### 1.0.1
+
+* Include the Sass prerequisites needed to generate standalone component CSS.[Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
 ### 1.0.0
 
 * Added : Angular support [Tracking issue](https://github.com/visual-framework/vf-core/issues/2328)

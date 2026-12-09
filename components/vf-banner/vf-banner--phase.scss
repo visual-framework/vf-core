@@ -1,5 +1,7 @@
 html:not(.vf-disable-deprecated) {
-  @warn 'This variant has been deprecated, please use the --notice variant of `vf-banner';
+  @if global-variable-exists('vf-show-deprecation-warnings') and $vf-show-deprecation-warnings {
+    @warn 'This variant has been deprecated, please use the --notice variant of `vf-banner';
+  }
 
   .vf-banner--phase {
     background-color: $vf-phase-banner-color--background;
