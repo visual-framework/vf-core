@@ -188,7 +188,9 @@
 // Deprecated Variants 04-13-21
 html:not(.vf-disable-deprecated) {
   .vf-table--bordered {
-    @warn 'This variant has been deprecated';
+    @if global-variable-exists('vf-show-deprecation-warnings') and $vf-show-deprecation-warnings {
+      @warn 'This variant has been deprecated';
+    }
     border: 1px solid color(grey);
     .vf-table__heading {
       border: 1px solid color(grey);
@@ -199,7 +201,9 @@ html:not(.vf-disable-deprecated) {
   }
 
   .vf-table--striped {
-    @warn 'This variant has been deprecated and is now the default styling';
+    @if global-variable-exists('vf-show-deprecation-warnings') and $vf-show-deprecation-warnings {
+      @warn 'This variant has been deprecated and is now the default styling';
+    }
     .vf-table__body {
       & .vf-table__row:nth-of-type(even) {
         background-color: ui-color(grey--light);
@@ -208,7 +212,9 @@ html:not(.vf-disable-deprecated) {
   }
 
   .vf-table--tight {
-    @warn 'This variant has been deprecated';
+    @if global-variable-exists('vf-show-deprecation-warnings') and $vf-show-deprecation-warnings {
+      @warn 'This variant has been deprecated';
+    }
     .vf-table__heading {
       padding: 4px 4px;
     }
@@ -218,7 +224,9 @@ html:not(.vf-disable-deprecated) {
   }
 
   .vf-table--loose {
-    @warn 'This variant has been deprecated';
+    @if global-variable-exists('vf-show-deprecation-warnings') and $vf-show-deprecation-warnings {
+      @warn 'This variant has been deprecated';
+    }
     .vf-table__heading {
       padding: 16px 24px;
     }
@@ -228,7 +236,9 @@ html:not(.vf-disable-deprecated) {
   }
 
   .vf-table--fixed {
-    @warn 'This variant has been deprecated';
+    @if global-variable-exists('vf-show-deprecation-warnings') and $vf-show-deprecation-warnings {
+      @warn 'This variant has been deprecated';
+    }
     table-layout: fixed;
   }
 }

@@ -1,5 +1,8 @@
 # Changelog
 
+### 1.0.2
+* Fixed: Added `index.scss` to fix the warning. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
 ### 1.0.1
 
 * Added : Angular support [Tracking issue](https://github.com/visual-framework/vf-core/issues/2328)

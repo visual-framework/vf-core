@@ -1,5 +1,5 @@
 import fastglob  from "fast-glob";
-import sass  from "sass";
+import * as sass from "sass";
 import autoprefixer  from "gulp-autoprefixer";
 import recursive  from "../css-generator/recursive-readdir.mjs";
 import source  from "vinyl-source-stream";
@@ -8,6 +8,8 @@ import chalk  from "chalk";
 import gulpStylelint from "gulp-stylelint";
 import rename  from "gulp-rename";
 import _toesmTemp1  from "stream";
+import { promisify } from "util";
+import { fileURLToPath, pathToFileURL } from "url";
 "use strict";
 
 /**
@@ -21,6 +23,8 @@ export default function(gulp, path, componentPath, componentDirectories, buildDe
 
 
   const autoprefixerOptions = { overrideBrowserslist: ["last 2 versions", "> 5%", "Firefox ESR"] };
+  const pipeline = promisify(_toesmTemp1.pipeline);
+  const silenceDeprecations = ["import", "global-builtin", "mixed-decls", "color-functions"];
 
 
 
@@ -89,109 +93,60 @@ const Transform  = _toesmTemp1.Transform;
     });
   });
 
-  gulp.task("vf-css:build", function(done) {
-    // console.log(chalk.yellow('Visual Framework Sass generation is being done by:'));
-    // console.log(chalk.yellow(sass.info));
-
-    // console.log(chalk.yellow('Looking in these locations for components:'));
-    // console.log(sassPaths);
-
-    // Import sass files
-    // We'll check to see if the file exists before passing
-    // it to sass for compilation
-    const sassImporter = [function(url,prev,done) {
-
-      // windows compatibility
-      url = url.replace(/\\/g, "/");
-      prev = prev.replace(/\\/g, "/");
-
-      function truncateFilePath(path) {
-        let pathArray = path.split(/[/]+/);
-        pathArray.shift();
-        return pathArray.join("/");
-      }
-
-      var parentFile = prev.split(/[/]+/).pop();
-      var underscoredFile = url.split(/[/]+/)[0]+"/_"+url.split(/[/]+/).pop(); // for mixins/vf-utility-mixins.scss -> mixins/_vf-utility-mixins.scss
-      var truncatedFile = truncateFilePath(url); // last resort matching, mostly for mixins
-      var underscoredTrucncatedFile = truncatedFile.split(/[/]+/)[0]+"/_"+truncatedFile.split(/[/]+/).pop(); // for mixins/vf-utility-mixins.scss -> mixins/_vf-utility-mixins.scss
-
-      // If you do not want to interveen in certain file names
-      // if (parentFile == '_index.scss' || parentFile == '_vf-mixins.scss' || parentFile == 'vf-functions.scss') {
-      //   return null;
-      // }
-
-      // only intervene in index.scss rollups
-      // ignore `package.variables.scss` as it is dynamically made and gulp doesn't see it quickly enough
-      if (parentFile == "index.scss" && url != "package.variables.scss") {
-        if (availableComponents[url]) {
-          done({file: url});
-        } else if (availableComponents[underscoredFile]) {
-          // maybe it was an _filename.scss?
-          done({file: underscoredFile});
-        } else if (availableComponents[truncatedFile]) {
-          done({file: truncatedFile});
-        } else if (availableComponents[underscoredTrucncatedFile]) {
-          done({file: underscoredTrucncatedFile});
-        } else {
-          let importWarning = "Notice: Couldn't find ${url} referenced in ${prev}, the CSS won't be included in the build. If this is expected, you might want to comment out the dependency.";
-          console.warn(chalk.yellow(importWarning));
-          done({ contents: `/* ${importWarning} */` });
+  function searchPathImporter(directory, truncate) {
+    const base = pathToFileURL(path.resolve(directory) + path.sep);
+    return {
+      findFileUrl(url, context) {
+        if (truncate) {
+          if (!url.startsWith("@") && (!context.containingUrl || context.containingUrl.protocol !== "file:" ||
+              path.basename(fileURLToPath(context.containingUrl)) !== "index.scss")) return null;
+          const slash = url.indexOf("/");
+          if (slash < 0) return null;
+          if (!url.startsWith("@") && !url.slice(slash + 1).includes("/")) return null;
+          url = url.slice(slash + 1);
         }
-      } else {
-        return null;
+        const resolved = new URL(url, base);
+        return resolved.protocol === "file:" ? resolved : null;
       }
-    }];
+    };
+  }
 
-    // Find all the component sass files available.
-    // so we only include the file if it exists.
-    var availableComponents = {};
-
-    var sassFileList = fastglob.sync([componentPath+"/**/*.scss",componentPath+"/**/**/*.scss"],
-      { ignore: [componentPath+"/vf-core-components/vf-core/components/**/*.scss"] }
-    );
-    // Keep only the directory + file name
-    for (let index = 0; index < sassFileList.length; index++) {
-      let value = sassFileList[index];
-      value = value.replace(/\\/g, "/"); // windows compatibility
-      value = value.split(/[/]+/).slice(-2).join("/"); // make a list of paths like vf-table/vf-table.scss
-      availableComponents[value] = true;
+  const sassImporters = [
+    ...sassPaths.map(directory => searchPathImporter(directory, false)),
+    ...sassPaths.map(directory => searchPathImporter(directory, true)),
+    {
+      canonicalize(url, context) {
+        if (!context.fromImport || !context.containingUrl || context.containingUrl.protocol !== "file:" ||
+            path.basename(fileURLToPath(context.containingUrl)) !== "index.scss" || url === "package.variables.scss" ||
+            process.env.VF_SASS_STRICT_IMPORTS === "1") {
+          return null;
+        }
+        const previous = fileURLToPath(context.containingUrl);
+        console.warn(chalk.yellow(`Notice: Couldn't find ${url} referenced in ${previous}; its CSS won't be included in the build.`));
+        return new URL(`vf-missing:${encodeURIComponent(url)}`);
+      },
+      load() {
+        return { contents: "", syntax: "scss" };
+      }
     }
-    // console.log('These components were found');
-    // console.log('availableComponents',availableComponents)
+  ];
 
-    // generate the css
-    sass.render({
-      // https://github.com/sass/node-sass
-      file: SassInput,
-      importer: sassImporter,
-      outputStyle: "compressed",
+  gulp.task("vf-css:build", async function() {
+    const result = await sass.compileAsync(SassInput, {
+      importers: sassImporters,
+      style: "compressed",
       sourceMap: true,
-      outFile: SassOutput+"/styles.css",
-      includePaths: sassPaths
-    }, function(err, result) {
-      if (err) {
-        console.log(chalk.yellow(err));
-      }
-      if (!err){
-        fs.mkdirSync(SassOutput, { recursive: true }); // make folder, if it doesn't exist
-        fs.writeFile(SassOutput+"/styles.css", result.css, function(err){
-          if(!err){
-            // console.log('writing',SassOutput+'/styles.css')
-          } else {
-            console.log(chalk.yellow(err));
-          }
-        });
-        fs.writeFile(SassOutput+"/styles.css.map", result.map, function(err){
-          if(!err){
-            // console.log('writing',SassOutput+'/styles.css.map')
-          } else {
-            console.log(chalk.yellow(err));
-          }
-        });
-      }
-      done();
+      silenceDeprecations
     });
+    await fs.promises.mkdir(SassOutput, { recursive: true });
+    result.sourceMap.file = "styles.css";
+    result.sourceMap.sources = result.sourceMap.sources.map(source => source.startsWith("file:")
+      ? path.relative(SassOutput, fileURLToPath(source)).replace(/\\/g, "/")
+      : source);
+    await Promise.all([
+      fs.promises.writeFile(SassOutput + "/styles.css", result.css + "\n/*# sourceMappingURL=styles.css.map */"),
+      fs.promises.writeFile(SassOutput + "/styles.css.map", JSON.stringify(result.sourceMap))
+    ]);
   });
 
   // Sass Build-Time things
@@ -247,40 +202,30 @@ const Transform  = _toesmTemp1.Transform;
   // CSS Generator Tasks
   // Generate per-component .css files
   // -----------------------------------------------------------------------------
-  var genCss = function (option) {
-    var file_name = path.basename(path.dirname(option.file_path)) + ".css";
-    sass.render({
-      file: option.file_path,
-      includePaths: sassPaths,
-      outputStyle: "expanded"
-    }, function(err, result) {
-      if (err) { console.log(chalk.yellow(err)); }
-      if (!err){
-        fs.mkdirSync(option.dir, { recursive: true }); // make folder, if it doesn't exist
-        fs.writeFile(option.dir+"/"+file_name, result.css, function(err) {
-          if (err) { console.log(chalk.yellow(err));
-          } else { //prefix
-            // @todo, using gulp one file at a time is weird, but autoprefixer doesn't seem to support passing single values well
-            gulp.src(option.dir+"/"+file_name)
-              .pipe(autoprefixer(autoprefixerOptions))
-              .pipe(gulp.dest(option.dir));
-          }
-        });
-      }
-      return;
+  var genCss = async function (option) {
+    const componentName = path.basename(path.dirname(option.file_path));
+    const file_name = componentName + ".css";
+    const buildEntry = path.join(option.dir, componentName + ".build.scss");
+    const input = fs.existsSync(buildEntry) ? buildEntry : option.file_path;
+    const result = await sass.compileAsync(input, {
+      loadPaths: sassPaths,
+      style: "expanded",
+      silenceDeprecations
     });
+    await fs.promises.mkdir(option.dir, { recursive: true });
+    await fs.promises.writeFile(option.dir+"/"+file_name, result.css);
+    await pipeline(gulp.src(option.dir+"/"+file_name), autoprefixer(autoprefixerOptions), gulp.dest(option.dir));
   };
 
-  gulp.task("vf-css:generate-component-css", function(done) {
-    recursive(componentPath, ["*.css"], function (err, files) {
-      files.forEach(function(file) {
-        // only generate CSS for index.scss files, but not for the vf rollup
-        if ((file.file.indexOf("index.scss") > -1) && (file.file_path.replace(/\\/g, "/").indexOf("vf-componenet-rollup/index.scss") == -1)) {
-          genCss(file);
-        }
-      });
+  gulp.task("vf-css:generate-component-css", async function() {
+    const files = await new Promise((resolve, reject) => {
+      recursive(componentPath, ["*.css", "node_modules"], (err, files) => err ? reject(err) : resolve(files));
     });
-    done();
+    for (const file of files) {
+      if (file.file.includes("index.scss") && !file.file_path.replace(/\\/g, "/").endsWith("/vf-componenet-rollup/index.scss")) {
+        await genCss(file);
+      }
+    }
   });
 
   gulp.task("vf-css", gulp.series(

@@ -1,3 +1,7 @@
+### 3.0.6
+
+* Fixed: Fixed lint errors [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
 ### 3.0.5
 
 * Changed: Updated code to remove Nunjucks template dependency and updated documentation for React support using JSX [Tracking issue](https://github.com/visual-framework/vf-core/issues/2400)

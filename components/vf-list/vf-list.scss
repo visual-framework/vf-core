@@ -10,8 +10,15 @@
  */
 
 .vf-list {
-  @include list(vf-list);
-  @include set-type(text-body--3);
+  @if mixin-exists(vf-list-with-content) {
+    @include vf-list-with-content(vf-list) {
+      @include set-type(text-body--3);
+    }
+  }
+  @else {
+    @include list(vf-list);
+    @include set-type(text-body--3);
+  }
 }
 .vf-list--ordered {
   @include list(vf-list--ordered, ordered);
@@ -20,8 +27,15 @@
   @include list(vf-list--unordered, unordered);
 }
 .vf-list--inline  {
-  @include list(vf-list--inline, inline);
-  display: inline-block;
+  @if mixin-exists(vf-list-with-content) {
+    @include vf-list-with-content(vf-list--inline, inline) {
+      display: inline-block;
+    }
+  }
+  @else {
+    @include list(vf-list--inline, inline);
+    display: inline-block;
+  }
 }
 
 // VF definition lists

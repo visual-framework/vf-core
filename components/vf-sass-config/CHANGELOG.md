@@ -1,3 +1,8 @@
+### 2.7.4
+
+* Changed: Deprecated variant warnings are only shown when `$vf-show-deprecation-warnings` is `true`. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+* Support declarations before the list mixin's nested rules.[Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
 ### 2.7.3
 
 * Dependency bump
