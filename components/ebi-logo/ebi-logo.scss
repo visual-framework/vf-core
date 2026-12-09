@@ -1,0 +1,23 @@
+@import 'package.variables.scss';
+/*!
+ * Component: #{map-get($componentInfo, 'name')}
+ * Version: #{map-get($componentInfo, 'version')}
+ * Location: #{map-get($componentInfo, 'location')}
+ */
+
+$ebi-logo-assets-path: 'https://dev.assets.emblstatic.net/vf/develop/assets/ebi-logo/assets' !default;
+
+.ebi-logo {
+  background-image: url('#{$ebi-logo-assets-path}/EMBL-EBI/EMBL_EBI_Logo_black.svg');
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: contain;
+  display: flex;
+  flex: 1;
+  height: 3rem;
+  text-decoration: none;
+}
+
+.ebi-logo--white {
+  background-image: url('#{$ebi-logo-assets-path}/EMBL-EBI/EMBL_EBI_Logo_white.svg');
+}

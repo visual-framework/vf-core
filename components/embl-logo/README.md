@@ -6,6 +6,8 @@
 
 The EMBL logo.
 
+Additional EMBL logo variants are available under `assets/EMBL`.
+
 ## Install
 
 This component is distributed with npm. After [installing npm](https://www.npmjs.com/get-npm), you can install the `embl-logo` with this command.
