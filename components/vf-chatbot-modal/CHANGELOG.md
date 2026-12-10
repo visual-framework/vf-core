@@ -1,6 +1,6 @@
 # Changelog
 
-### 1.0.1
+### 1.0.2
 
 * Include the Sass and link dependencies needed to generate standalone component CSS. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
 

@@ -1,4 +1,6 @@
-### Unreleased
+# Changelog
+
+### 1.0.1
 
 * Use ELIXIR logos from the EBI logo component and resolve the CDR option correctly.
 * Default ELIXIR logo URLs to the VF development CDN.
