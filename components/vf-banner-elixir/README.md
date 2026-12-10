@@ -17,7 +17,7 @@ This is an early version that is largely a port of [the VF 1.3 ELIXIR Banner](ht
 
 - `data-vf-js-banner-elixir-logo=""` (optional)
     - this value is optional, the banner will default to use the normal ELIXIR logo. Passing `CDR` will use the [ELIXIR Core Data Resource mark](https://elixir-europe.org/platforms/data/core-data-resources).
-- The default and CDR marks are supplied by `@visual-framework/ebi-logo` and default to the VF development CDN. Set `data-vf-js-banner-elixir-assets-path` (Nunjucks: `assets_path`) to use a different published directory.
+- The default and CDR marks are supplied by `@visual-framework/ebi-logo` and default to the VF production CDN (v2.5.31). Set `data-vf-js-banner-elixir-assets-path` (Nunjucks: `assets_path`) to use a different published directory.
 - `data-vf-js-banner-elixir-name="Your Service Name"` (optional)
     - " is part of the ELIXIR infrastructure" will be appended
 - `data-vf-js-banner-elixir-description="text here"` (optional)
