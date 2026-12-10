@@ -26,7 +26,7 @@ function vfBannerElixir(scope) {
   let name = elixirBanner[0].dataset.vfJsBannerElixirName;
   let description = elixirBanner[0].dataset.vfJsBannerElixirDescription;
   let link = elixirBanner[0].dataset.vfJsBannerElixirLink;
-  const assetsPath = (elixirBanner[0].dataset.vfJsBannerElixirAssetsPath || "https://dev.assets.emblstatic.net/vf/develop/assets/ebi-logo/assets/ELIXIR").replace(/\/+$/, "");
+  const assetsPath = (elixirBanner[0].dataset.vfJsBannerElixirAssetsPath || "https://assets.emblstatic.net/vf/v2.5.31/assets/ebi-logo/assets/ELIXIR").replace(/\/+$/, "");
 
   if (!logo) {
     logo = `${assetsPath}/elixir_kitemark-60px.png`;

@@ -11,14 +11,14 @@ async function renderBanner(dataset) {
   return banner.innerHTML;
 }
 
-test("uses the dev CDN ELIXIR logo by default", async () => {
+test("uses the production CDN ELIXIR logo by default", async () => {
   const html = await renderBanner({});
-  assert.match(html, /src="https:\/\/dev\.assets\.emblstatic\.net\/vf\/develop\/assets\/ebi-logo\/assets\/ELIXIR\/elixir_kitemark-60px\.png"/);
+  assert.match(html, /src="https:\/\/assets\.emblstatic\.net\/vf\/v2\.5\.31\/assets\/ebi-logo\/assets\/ELIXIR\/elixir_kitemark-60px\.png"/);
 });
 
-test("uses the dev CDN CDR mark by default", async () => {
+test("uses the production CDN CDR mark by default", async () => {
   const html = await renderBanner({ vfJsBannerElixirLogo: "CDR" });
-  assert.match(html, /src="https:\/\/dev\.assets\.emblstatic\.net\/vf\/develop\/assets\/ebi-logo\/assets\/ELIXIR\/elixir-cdr\.gif"/);
+  assert.match(html, /src="https:\/\/assets\.emblstatic\.net\/vf\/v2\.5\.31\/assets\/ebi-logo\/assets\/ELIXIR\/elixir-cdr\.gif"/);
 });
 
 test("uses the CDR mark from the configured asset directory", async () => {

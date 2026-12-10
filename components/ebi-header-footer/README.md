@@ -23,7 +23,7 @@ This component provides the minimum amount of legacy CSS to make the header and 
 - If you do not currently have VF 2.0 CSS and JS as part of your project, [you can use the CDN JS](https://stable.visual-framework.dev/#cdn).
 - The EMBL contentHub loader is **no longer required** as of v2.1.4.
 - The legacy `script.js` file from EBI-Framework v1.x is **no longer required** as of v2.1.4.
-- The header's logo images come from `@visual-framework/ebi-logo` and `@visual-framework/embl-logo` and default to the VF development CDN.
+- The header's logo images come from `@visual-framework/ebi-logo` and `@visual-framework/embl-logo` and default to the VF production CDN (v2.5.31).
 - The data protection banner is bundled inside the component JS. To disable the built-in VF 1.x cookie banner include an element with `data-protection-message-disable="true"`.
   - This is inserted automatically when using the `ebi-header-footer--footer` template.
 
