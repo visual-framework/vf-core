@@ -1,0 +1,131 @@
+---
+title: Rollup release 2.5.31
+subtitle: This release adds EMBL-EBI logo, favicon, and icon-font components, updates the EBI header and footer, and includes component refinements and build-tooling improvements.
+date: 2026-12-10 16:30:00
+version: 2.5.31
+tags:
+  - posts
+  - changelog
+layout: layouts/post.njk
+---
+
+{%- import "component-release-links.njk" as releaseLinks -%}
+
+{% render '@vf-navigation', {
+	"heading": "On this page",
+	"classModifier": "on-this-page",
+	"activateJavascript": true,
+	"navigation": [
+		{
+			"text": "New components and assets",
+			"navigation_href": "#new-components-and-assets"
+		},
+		{
+			"text": "Refinements",
+			"navigation_href": "#refinements"
+		},
+		{
+			"text": "Build and tooling",
+			"navigation_href": "#build-and-tooling"
+		}
+	]
+} %}
+
+{% markdown %}
+
+<article class="vf-box vf-box-theme--primary vf-box--easy">
+<h3 class="vf-box__heading">
+This releases {{version}} to the CDN
+</h3>
+<div class="vf-box__text">
+
+[`https://assets.emblstatic.net/vf/v{{version}}/css/styles.css`](https://assets.emblstatic.net/vf/v{{version}}/css/styles.css) <br/>
+[`https://assets.emblstatic.net/vf/v{{version}}/scripts/scripts.js`](https://assets.emblstatic.net/vf/v{{version}}/scripts/scripts.js)
+
+As a reminder, the rollup CSS and JS are compilations of many independently versioned components and are likely to contain changes that may disrupt the look of your site. We advise testing. Even better is to build your own CSS rollup from the npm sources; [you can find a guide here]({{ '/building' | url }}).
+
+{#- don't forget to add the latest version to /tools/vf-component-library/src/site/_data/siteConfig.js -#}
+
+</div>
+</article><br/>
+
+### New components and assets <a href="#new-components-and-assets" id="new-components-and-assets"></a>
+
+{{ releaseLinks.notes("ebi-favicon", "1.0.0", "ff60ed6b8f49527204c3f949170a7a9daa906fd6") }}
+* Added EMBL-EBI favicon and platform icons, with default URLs pointing to the VF development CDN. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2453)
+
+{{ releaseLinks.notes("ebi-logo", "1.0.0", "ff60ed6b8f49527204c3f949170a7a9daa906fd6") }}
+* Added EMBL-EBI and ELIXIR logo assets and an EMBL-EBI logo component, with default URLs pointing to the VF development CDN. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2453)
+
+{{ releaseLinks.notes("embl-logo", "1.2.1", "ff60ed6b8f49527204c3f949170a7a9daa906fd6") }}
+* Added the additional EMBL logo assets previously hosted in the component library. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2453)
+
+{{ releaseLinks.notes("vf-embl-ebi-icon-fonts", "1.0.0", "648577523e07a6395e288564d8a2512177ff7bc2") }}
+* Added EMBL-EBI icon fonts and their CSS mappings as a self-contained component, removing reliance on the archived icon-font CDN. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2460)
+
+### Refinements <a href="#refinements" id="refinements"></a>
+
+{{ releaseLinks.notes("ebi-header-footer", "2.1.6", "ff60ed6b8f49527204c3f949170a7a9daa906fd6") }}
+* Moved EBI icon fonts into the new `vf-embl-ebi-icon-fonts` component and replaced legacy CDN logo URLs with assets from the EBI and EMBL logo components. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2453)
+* Added an “Access and benefit sharing” footer link. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2455)
+
+{{ releaseLinks.notes("vf-banner-elixir", "1.0.1", "ff60ed6b8f49527204c3f949170a7a9daa906fd6") }}
+* Use ELIXIR logos from the EBI logo component, resolve the CDR option correctly, and default logo URLs to the VF development CDN. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2453)
+
+{{ releaseLinks.notes("vf-componenet-rollup", "1.4.16", "852bbfccf3436a0cfcc26dfd1c0649e225202a72") }}
+* Added the `ebi-header-footer.js` file import. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2454)
+
+{{ releaseLinks.notes("vf-banner", "2.0.7", "c48d8bf890fdf31040b77a39bb9b37cca39a1997") }}
+* Deprecated-variant warnings are now shown only when `$vf-show-deprecation-warnings` is `true`. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
+{{ releaseLinks.notes("vf-button", "3.0.6", "c48d8bf890fdf31040b77a39bb9b37cca39a1997") }}
+* Fixed lint errors. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
+{{ releaseLinks.notes("vf-card", "2.7.4", "c48d8bf890fdf31040b77a39bb9b37cca39a1997") }}
+* Deprecated-variant warnings are now shown only when `$vf-show-deprecation-warnings` is `true`; also fixed lint errors. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
+{{ releaseLinks.notes("vf-chatbot-action-prompt", "1.0.1", "c48d8bf890fdf31040b77a39bb9b37cca39a1997") }}
+* Added the Sass prerequisites needed to generate standalone component CSS. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
+{{ releaseLinks.notes("vf-chatbot-modal", "1.0.2", "c48d8bf890fdf31040b77a39bb9b37cca39a1997") }}
+* Added the Sass and link dependencies needed to generate standalone component CSS. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
+{{ releaseLinks.notes("vf-chatbot-standalone", "1.0.2", "c48d8bf890fdf31040b77a39bb9b37cca39a1997") }}
+* Added the Sass and link dependencies needed to generate standalone component CSS. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
+{{ releaseLinks.notes("vf-chatbot", "1.0.2", "c48d8bf890fdf31040b77a39bb9b37cca39a1997") }}
+* Added `index.scss` to address a Sass warning. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
+{{ releaseLinks.notes("vf-content", "1.6.22", "c48d8bf890fdf31040b77a39bb9b37cca39a1997") }}
+* Avoided mixed-declaration warnings in lists with an updated Sass configuration. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
+{{ releaseLinks.notes("vf-list", "1.1.3", "c48d8bf890fdf31040b77a39bb9b37cca39a1997") }}
+* Avoided mixed-declaration warnings with an updated Sass configuration. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
+{{ releaseLinks.notes("vf-masthead", "3.0.2", "c48d8bf890fdf31040b77a39bb9b37cca39a1997") }}
+* Deprecated-variant warnings are now shown only when `$vf-show-deprecation-warnings` is `true`. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
+{{ releaseLinks.notes("vf-pagination", "1.1.4", "c48d8bf890fdf31040b77a39bb9b37cca39a1997") }}
+* Deprecated-variant warnings are now shown only when `$vf-show-deprecation-warnings` is `true`. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
+{{ releaseLinks.notes("vf-profile", "1.4.2", "821da184c8a8075c16bef186c2aec22bb0c8f9c7") }}
+* Deprecated-variant warnings are now shown only when `$vf-show-deprecation-warnings` is `true`. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+* Added margin below the `vf-profile` component. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2461)
+
+{{ releaseLinks.notes("vf-sass-config", "2.7.4", "c48d8bf890fdf31040b77a39bb9b37cca39a1997") }}
+* Deprecated-variant warnings are now shown only when `$vf-show-deprecation-warnings` is `true`.
+* Updated the list mixin to support declarations before its nested rules. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
+{{ releaseLinks.notes("vf-table", "1.2.4", "c48d8bf890fdf31040b77a39bb9b37cca39a1997") }}
+* Deprecated-variant warnings are now shown only when `$vf-show-deprecation-warnings` is `true`. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
+### Build and tooling <a href="#build-and-tooling" id="build-and-tooling"></a>
+
+{{ releaseLinks.notesTool("vf-core", "2.2.55", "c48d8bf890fdf31040b77a39bb9b37cca39a1997") }}
+* Suppressed selected Sass deprecation warnings and excluded nested dependencies, generated files, and test files from component JavaScript build linting. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
+{{ releaseLinks.notesTool("vf-component-library", "1.2.23", "e629d1fb2345a33ae40806b200c4ca8bbca36777") }}
+* Suppressed selected Sass deprecation warnings and excluded nested dependencies, generated files, and test files from component JavaScript build linting. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+* Updated the Node.js version used by CI and in setup documentation. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2459)
+
+{% endmarkdown %}
