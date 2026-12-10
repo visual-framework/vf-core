@@ -1,6 +1,8 @@
 html:not(.vf-disable-deprecated) {
   .vf-pagination__item--pages-per {
-    @warn 'The variant of vf-pagination has been deprecated';
+    @if global-variable-exists('vf-show-deprecation-warnings') and $vf-show-deprecation-warnings {
+      @warn 'The variant of vf-pagination has been deprecated';
+    }
     &:hover {
       background: unset;
     }

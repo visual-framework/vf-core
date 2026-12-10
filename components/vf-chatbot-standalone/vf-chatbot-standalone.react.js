@@ -27,7 +27,7 @@ export function VFChatbotStandalone({
   const actionPromptsTemplateRef = useRef(null);
   const feedbackPositiveTemplateRef = useRef(null);
   const feedbackNegativeTemplateRef = useRef(null);
-  const [qaData, setQaData] = useState([]);
+  const [qaData] = useState([]);
 
   useEffect(() => {
     // User message template

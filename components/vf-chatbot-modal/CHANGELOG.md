@@ -2,6 +2,10 @@
 
 ### 1.0.1
 
+* Include the Sass and link dependencies needed to generate standalone component CSS. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
+### 1.0.1
+
 * Added : Angular support [Tracking issue](https://github.com/visual-framework/vf-core/issues/2328)
 * Added : Support for configurable persistence storage via `persistence_storage` (`sessionStorage` or `localStorage`)
 

@@ -1,3 +1,7 @@
+### 3.0.2
+
+* Changed: Deprecated variant warnings are only shown when `$vf-show-deprecation-warnings` is `true`. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2458)
+
 ### 3.0.1
 
 * Reinstates stub JS so existing vf-scripts.js files won't fail.

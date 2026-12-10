@@ -4,8 +4,8 @@
  *
  */
 
-import React from 'react';
-import PropTypes from 'prop-types';
+import React from "react";
+import PropTypes from "prop-types";
 
 export const VfButton = ({
   text,
@@ -34,7 +34,7 @@ export const VfButton = ({
   };
 
   return React.createElement(
-    'button',
+    "button",
     {
       className: classNames,
       ...attributes,

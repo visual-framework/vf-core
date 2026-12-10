@@ -14,6 +14,7 @@ module.exports = {
     jest: "readonly"
   },
   extends: "eslint:recommended",
+  plugins: ["react"],
   parserOptions: {
     sourceType: "module",
     ecmaVersion: 2020,
@@ -25,6 +26,7 @@ module.exports = {
     indent: ["error", 2],
     "linebreak-style": ["error", "unix"],
     quotes: ["error", "double"],
+    "react/jsx-uses-vars": "error",
     semi: ["error", "always"]
   }
 };

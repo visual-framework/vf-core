@@ -319,13 +319,17 @@
 
 // vf-card levels of design
 html:not(.vf-disable-deprecated) {
-  @warn 'This variant has been deprecated';
+  @if global-variable-exists('vf-show-deprecation-warnings') and $vf-show-deprecation-warnings {
+    @warn 'This variant has been deprecated';
+  }
   .vf-card--very-easy {
     border-bottom: 8px solid rgba(0, 0, 0, 0); // fixes a grid layout glitch when used with variant volume's that have a bottom border
   }
 
   .vf-card--easy {
-    @warn 'This variant has been deprecated';
+    @if global-variable-exists('vf-show-deprecation-warnings') and $vf-show-deprecation-warnings {
+      @warn 'This variant has been deprecated';
+    }
     border-bottom: 8px solid ui-color(black);
     border-bottom-color: var(--vf-card-theme-color--border, #{ui-color(black)});
 

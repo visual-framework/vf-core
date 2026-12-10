@@ -98,13 +98,27 @@
   }
 
   ol:not([class*='vf-']) {
-    @include list(vf-list--ordered, ordered);
-    padding-left: 20px;
+    @if mixin-exists(vf-list-with-content) {
+      @include vf-list-with-content(vf-list--ordered, ordered) {
+        padding-left: 20px;
+      }
+    }
+    @else {
+      @include list(vf-list--ordered, ordered);
+      padding-left: 20px;
+    }
   }
 
   ul:not([class*='vf-']) {
-    @include list(vf-list--unordered, unordered);
-    padding-left: 20px;
+    @if mixin-exists(vf-list-with-content) {
+      @include vf-list-with-content(vf-list--unordered, unordered) {
+        padding-left: 20px;
+      }
+    }
+    @else {
+      @include list(vf-list--unordered, unordered);
+      padding-left: 20px;
+    }
   }
 
   li:not([class*='vf-']) {
