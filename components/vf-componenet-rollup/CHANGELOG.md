@@ -1,3 +1,7 @@
+### 1.4.16
+
+* Added the ebi-header-footer.js file import. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2454)
+
 ### 1.4.15
 
 * Optimised the component by removing dependency of old header (with VF 1.4) and footer loading from contenthub. [Tracking issue](https://github.com/visual-framework/vf-core/issues/2333)
